@@ -1,0 +1,48 @@
+
+import numpy as np
+import pandas as pd
+
+# Given values
+L = 50
+D = 0.05
+rho = 850
+mu = 0.003
+
+# User-defined functions
+def reynolds(v):
+    return (rho * v * D) / mu
+
+def friction(Re):
+    return 0.3164 / (Re ** 0.25)
+
+def pressure(f, v):
+    return f * (L / D) * (rho * v**2 / 2)
+
+# Velocity array
+v = np.array([0.5, 1.0, 1.5, 2.0, 2.5])
+
+# Calculations
+Re = reynolds(v)
+f = friction(Re)
+dp = pressure(f, v)
+
+# Flow classification
+flow = []
+for r in Re:
+    if r < 2300:
+        flow.append("Laminar")
+    elif r <= 4000:
+        flow.append("Transitional")
+    else:
+        flow.append("Turbulent")
+
+# Create DataFrame
+df = pd.DataFrame({
+    "Velocity (m/s)": v,
+    "Reynolds No.": Re,
+    "Friction Factor": f,
+    "ΔP (Pa)": dp,
+    "Flow Regime": flow
+})
+
+print(df.round(4))
