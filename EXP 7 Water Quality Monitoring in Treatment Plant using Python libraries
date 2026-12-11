@@ -1,0 +1,45 @@
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Create NumPy arrays
+time = np.array([8, 9, 10, 11, 12, 13, 14, 15])
+ph = np.array([7.2, 7.4, 7.6, 7.8, 8.1, 8.4, 8.7, 8.2])
+turbidity = np.array([2.1, 2.5, 3.0, 4.2, 5.8, 6.2, 4.9, 3.7])
+
+# Create DataFrame
+df = pd.DataFrame({
+    "Time (h)": time,
+    "pH": ph,
+    "Turbidity (NTU)": turbidity
+})
+
+# Calculate statistics
+print(df[["pH", "Turbidity (NTU)"]].agg(["mean", "max", "min"]))
+
+# Check water quality
+df["pH Status"] = (df["pH"] >= 6.5) & (df["pH"] <= 8.5)
+df["Turbidity Status"] = df["Turbidity (NTU)"] <= 5
+
+print("\nAll Readings:")
+print(df)
+
+# Display readings that fail at least one criterion
+print("\nFailed Readings:")
+print(df[(df["pH Status"] == False) |
+         (df["Turbidity Status"] == False)])
+
+# Plot pH against time
+plt.plot(time, ph, marker="o")
+plt.xlabel("Time (h)")
+plt.ylabel("pH")
+plt.title("pH vs Time")
+plt.show()
+
+# Plot turbidity against time
+plt.plot(time, turbidity, marker="o")
+plt.xlabel("Time (h)")
+plt.ylabel("Turbidity (NTU)")
+plt.title("Turbidity vs Time")
+plt.show()
