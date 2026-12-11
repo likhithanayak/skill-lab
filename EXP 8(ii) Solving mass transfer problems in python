@@ -1,0 +1,49 @@
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Given values
+D = 1.5e-9
+C1 = 8
+C2 = 2
+A = 0.5
+L = 2e-3
+
+# Calculate mass flux and mass transfer rate
+J = D * (C1 - C2) / L
+rate = J * A
+
+print("Mass flux =", J, "kg/m2/s")
+print("Mass transfer rate =", rate, "kg/s")
+
+# Different membrane thicknesses in mm
+thickness = np.arange(0.5, 5.1, 0.5)
+
+# Convert mm to m and calculate flux
+flux = D * (C1 - C2) / (thickness * 0.001)
+
+# Create DataFrame
+df = pd.DataFrame({
+    "Thickness (mm)": thickness,
+    "Mass Flux (kg/m2/s)": flux
+})
+
+print("\nMass Flux Table:")
+print(df)
+
+# Plot graph
+plt.plot(thickness, flux, marker='o', label="Mass Flux")
+plt.xlabel("Membrane Thickness (mm)")
+plt.ylabel("Mass Flux (kg/m2/s)")
+plt.title("Mass Flux vs Membrane Thickness")
+plt.legend()
+plt.grid()
+plt.show()
+
+# Calculate thickness for half the original flux
+half_flux = J / 2
+half_thickness = D * (C1 - C2) / half_flux
+
+print("Half of original flux =", half_flux)
+print("Thickness for half flux =", half_thickness * 1000, "mm")
