@@ -1,0 +1,45 @@
+MODEL:
+
+DATA:
+L = 10;
+R1 = 0.05;
+TS = 150;
+TA = 50;
+K = 0.05;
+H = 10;
+TIME = 8000;
+CE = 0.20;
+CI = 15000;
+PI = 3.141592654;
+ENDDATA
+
+! Decision variable;
+R2 = R1 + X;
+
+! Thermal resistances;
+RCOND = @LOG(R2/R1)/(2*PI*K*L);
+RCONV = 1/(2*PI*R2*L*H);
+
+! Heat loss in W;
+Q = (TS-TA)/(RCOND+RCONV);
+
+! Annual heat loss cost;
+CHEAT = (Q/1000)*TIME*CE;
+
+! Insulation volume;
+VINS = PI*L*(R2^2-R1^2);
+
+! Annual insulation cost;
+CINS = CI*VINS;
+
+! Objective function;
+MIN = CTOTAL;
+
+CTOTAL = CHEAT + CINS;
+Thickness = R2-R1;
+
+! Constraints;
+X >= 0;
+X <= 0.15;
+
+END
