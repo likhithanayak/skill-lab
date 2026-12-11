@@ -1,0 +1,44 @@
+
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+# Given values
+T0 = 150
+T_inf = 30
+k1 = 0.08
+k2 = 0.12
+
+# Time intervals
+t = np.arange(0, 22, 2)
+
+# Calculate temperatures
+T1 = T_inf + (T0 - T_inf) * np.exp(-k1 * t)
+T2 = T_inf + (T0 - T_inf) * np.exp(-k2 * t)
+
+# Create DataFrame
+df = pd.DataFrame({
+    "Time (min)": t,
+    "Temperature (k=0.08)": T1,
+    "Temperature (k=0.12)": T2
+})
+
+print("Temperature Data:")
+print(df.round(2))
+
+# Find first time temperature falls below 60°C
+result = df[df["Temperature (k=0.08)"] < 60]
+
+print("\nFirst time temperature falls below 60°C:")
+print(result.iloc[0])
+
+# Plot both cooling curves
+plt.plot(t, T1, marker='o', label='k = 0.08')
+plt.plot(t, T2, marker='s', label='k = 0.12')
+
+plt.xlabel("Time (minutes)")
+plt.ylabel("Temperature (°C)")
+plt.title("Cooling Curve of Metal Component")
+plt.legend()
+plt.grid()
+plt.show()
